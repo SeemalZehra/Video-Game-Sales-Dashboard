@@ -66,3 +66,18 @@ streamlit run app.py
 
 ## 9. Conclusion
 The dashboard provides an interactive way to explore video game sales patterns and compare genres, platforms, and regional performance.
+## 10. Project Findings
+
+- The dataset contains video games from multiple platforms and genres.
+- Global sales vary considerably between games.
+- Regional sales can be compared across North America, Europe, Japan and other regions.
+- The dashboard helps identify popular genres and platforms.
+- Release-year analysis helps explore changes in video game sales over time.
+
+## 11. Project Deployment
+
+The dashboard is deployed using Streamlit Community Cloud.
+
+Live Dashboard: [Paste your Streamlit deployment link here]
+
+GitHub Repository: [Paste your GitHub repository link here]
