@@ -4,7 +4,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-
+from charts import display_chart
 st.set_page_config(
     page_title="Video Game Sales Dashboard",
     page_icon="🎮",
@@ -112,8 +112,8 @@ genre_sales = filtered.groupby("Genre")["Global_Sales"].sum()
 fig, ax = plt.subplots()
 ax.pie(genre_sales, labels=genre_sales.index, autopct="%1.1f%%")
 ax.set_title("Global Sales Distribution by Genre")
-st.pyplot(fig)
-plt.close(fig)
+display_chart(fig)
+
 
 # Chart 2: Histogram
 st.subheader("2. Global Sales Distribution")
@@ -122,8 +122,8 @@ sns.histplot(filtered["Global_Sales"], bins=30, kde=True, ax=ax)
 ax.set_title("Distribution of Global Video Game Sales")
 ax.set_xlabel("Global Sales (Millions)")
 ax.set_ylabel("Number of Games")
-st.pyplot(fig)
-plt.close(fig)
+display_chart(fig)
+
 
 # Chart 3: Line chart
 st.subheader("3. Sales Trend Over Years")
@@ -135,8 +135,8 @@ ax.set_title("Global Sales by Release Year")
 ax.set_xlabel("Year")
 ax.set_ylabel("Sales (Millions)")
 ax.grid(True)
-st.pyplot(fig)
-plt.close(fig)
+display_chart(fig)
+
 
 # Chart 4: Bar chart
 st.subheader("4. Sales by Platform")
@@ -148,9 +148,7 @@ ax.set_title("Top 10 Platforms by Global Sales")
 ax.set_xlabel("Platform")
 ax.set_ylabel("Sales (Millions)")
 plt.xticks(rotation=45)
-st.pyplot(fig)
-plt.close(fig)
-
+display_chart(fig)
 # Chart 5: Scatter plot
 st.subheader("5. North American vs European Sales")
 fig, ax = plt.subplots()
@@ -165,9 +163,7 @@ sns.scatterplot(
 ax.set_title("Regional Sales Relationship")
 ax.set_xlabel("North American Sales (Millions)")
 ax.set_ylabel("European Sales (Millions)")
-st.pyplot(fig)
-plt.close(fig)
-
+display_chart(fig)
 # Chart 6: Box plot
 st.subheader("6. Sales Distribution by Genre")
 fig, ax = plt.subplots()
@@ -176,8 +172,7 @@ ax.set_title("Global Sales Distribution by Genre")
 ax.set_xlabel("Genre")
 ax.set_ylabel("Sales (Millions)")
 plt.xticks(rotation=45)
-st.pyplot(fig)
-plt.close(fig)
+display_chart(fig)
 
 # Chart 7: Heatmap
 st.subheader("7. Sales Correlation Heatmap")
@@ -185,8 +180,7 @@ fig, ax = plt.subplots(figsize=(8, 5))
 corr = filtered[sales_columns].corr()
 sns.heatmap(corr, annot=True, cmap="coolwarm", ax=ax)
 ax.set_title("Correlation Between Regional and Global Sales")
-st.pyplot(fig)
-plt.close(fig)
+display_chart(fig)
 
 # Chart 8: Area chart
 st.subheader("8. Yearly Global Sales Area Chart")
@@ -196,8 +190,7 @@ ax.plot(year_sales.index, year_sales.values)
 ax.set_title("Yearly Global Sales")
 ax.set_xlabel("Year")
 ax.set_ylabel("Sales (Millions)")
-st.pyplot(fig)
-plt.close(fig)
+display_chart(fig)
 
 # Chart 9: Count plot
 st.subheader("9. Number of Games by Genre")
@@ -207,8 +200,7 @@ ax.set_title("Number of Video Games in Each Genre")
 ax.set_xlabel("Genre")
 ax.set_ylabel("Number of Games")
 plt.xticks(rotation=45)
-st.pyplot(fig)
-plt.close(fig)
+display_chart(fig)
 
 # Chart 10: Violin plot
 st.subheader("10. Sales Distribution Across Top Platforms")
@@ -220,8 +212,7 @@ sns.violinplot(data=violin_data, x="Platform", y="Global_Sales", ax=ax)
 ax.set_title("Global Sales Distribution by Platform")
 ax.set_xlabel("Platform")
 ax.set_ylabel("Sales (Millions)")
-st.pyplot(fig)
-plt.close(fig)
+display_chart(fig)
 
 # Data preview
 st.subheader("Dataset Preview")
